@@ -1,0 +1,27 @@
+{
+  "_comment": [
+    "ONE configuration shared by KVNN-S, KVNN-LR and ST-PCA in the stability",
+    "experiment. Sharing it is the point: stability is being compared ACROSS",
+    "families, so capacity must not vary with the family -- a wider or deeper",
+    "model would move less under perturbation for reasons that have nothing to",
+    "do with its operator. These are the grid's fixed settings at its smallest",
+    "architecture, which is also the one the Kronecker families were searched at.",
+    "",
+    "lambda_group is 0 deliberately: group sparsity prunes Kronecker terms,",
+    "which would change the very operator under study, and it has no",
+    "counterpart in ST-PCA.",
+    "",
+    "cov_norm matches the forecasting experiment, so Fig. 2 describes operators",
+    "normalised the same way as the models of Table I."
+  ],
+  "hidden_sizes": [32],
+  "hidden_mlp_sizes": [32, 16],
+  "K": 1,
+  "lambda_group": 0.0,
+  "cov_norm": "spectral",
+  "time_readout": "softmax",
+  "ar_skip": true,
+  "lr": 0.01,
+  "batch": 128,
+  "dropout": 0.1
+}

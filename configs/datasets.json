@@ -1,0 +1,54 @@
+{
+  "_comment": [
+    "Per-dataset properties fixed by the data, not tuned.",
+    "  file        directory/stem under data/",
+    "  steps       forecast horizons, predicted jointly by one network",
+    "  T_grid      the three window lengths searched; t_align is set to max(T_grid)",
+    "              so every T shares identical targets and split boundaries",
+    "  n_timesteps truncate BEFORE windowing, keeping the sample axis contiguous",
+    "  season      period for the seasonal-naive reference; null where the target",
+    "              is a different variable from the input (the variance sets), in",
+    "              which case only the training-mean reference is definable",
+    "  x_eq_y      whether the target is a future value of the input"
+  ],
+  "LargeCap": {
+    "file": "rv_largecap50_2021",
+    "steps": [1, 2, 3],
+    "T_grid": [5, 10, 20],
+    "n_timesteps": null,
+    "season": null,
+    "x_eq_y": false
+  },
+  "Sectors": {
+    "file": "rv_sectors9",
+    "steps": [1, 2, 3],
+    "T_grid": [5, 10, 20],
+    "n_timesteps": null,
+    "season": null,
+    "x_eq_y": false
+  },
+  "NN5": {
+    "file": "NN5",
+    "steps": [1, 2, 3],
+    "T_grid": [4, 7, 14],
+    "n_timesteps": null,
+    "season": 7,
+    "x_eq_y": true
+  },
+  "CzeLan": {
+    "file": "CzeLan",
+    "steps": [1, 3, 6],
+    "T_grid": [6, 12, 24],
+    "n_timesteps": 10000,
+    "season": 24,
+    "x_eq_y": true
+  },
+  "AQWan": {
+    "file": "AQWan",
+    "steps": [1, 3, 6],
+    "T_grid": [6, 12, 24],
+    "n_timesteps": 10000,
+    "season": 24,
+    "x_eq_y": true
+  }
+}
