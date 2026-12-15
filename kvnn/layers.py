@@ -347,7 +347,7 @@ class KronCovFilter(nn.Module):
         an epsilon floors the reported norm at its square root (1e-12 -> 1e-6),
         so every zeroed block reads back as nonzero and the retained-block count
         is always R. Callers that need a differentiable norm at zero add their own
-        epsilon (see utils.compute_group_lasso_loss).
+        epsilon (see sparsity.compute_group_lasso_loss).
         """
         return torch.linalg.norm(self.H.reshape(-1, self.H.shape[-1]), dim=0)
 

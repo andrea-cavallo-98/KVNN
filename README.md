@@ -1,7 +1,7 @@
 # Kronecker coVariance Neural Networks — replication code
 
-Code and data to reproduce experiments in the paper *Kronecker coVariance Neural
-Networks*. 
+Code to reproduce the experiments in the paper *Kronecker coVariance Neural
+Networks*, with instructions for obtaining the data.
 
 
 ---
@@ -12,9 +12,6 @@ Networks*.
 configs/        the selected hyperparameters and the fixed training settings
 kvnn/           the library: covariance estimators, filters, models, training
 experiments/    one script per experiment (O1–O3 in the paper)
-figures/        turn results into the paper's tables and figures
-                (figures/illustrations/ holds the two self-contained figures
-                 of the method sections, which depend on no results)
 data/           description and instruction to download and preprocess
                 the five datasets (see data/README.md for details)
 ```
@@ -30,7 +27,8 @@ See `data/README.md` for details on downloading and preprocessing datasets.
 
 ## Reproducing experiments
 
-To recompute the results themselves:
+Each experiment has its own script, which writes its results as CSV files
+under `results/` (created on first run).
 
 ### O1 — Forecasting (Tables I, II)
 
@@ -93,9 +91,15 @@ architecture and never of training.
 ## Requirements and hardware
 
 Python ≥ 3.9 with the packages in `requirements.txt` (PyTorch, NumPy, pandas,
-scikit-learn, matplotlib, SciPy). Everything runs on CPU; a GPU is used
+scikit-learn). Everything runs on CPU; a GPU is used
 automatically when available (`--device`). 
 
 ```bash
 pip install -r requirements.txt
 ```
+
+
+## License
+
+This code is released under the GNU General Public License v3.0. See
+[`LICENSE`](LICENSE) for the full text.

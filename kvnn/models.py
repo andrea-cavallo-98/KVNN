@@ -362,7 +362,8 @@ class STPCAForecaster(nn.Module):
     def _set_basis(self, C):
         """Top-q eigenvectors of the (symmetric) spatiotemporal covariance.
 
-        Computed once, from the TRAINING covariance main.py already builds, and
+        Computed once, from the TRAINING covariance build_operator already
+        builds (kvnn/build.py), and
         cached: it does not depend on the batch and re-running eigh every step
         would dominate the run time.
         """
@@ -408,8 +409,8 @@ class SeqBaseline(nn.Module):
 
     IGNORED, and accepted only so build_model can stay a single call: K, R,
     node_readout, time_readout, use_batch_norms, use_layer_norms.
-    A covariance is never estimated for this family; main.py passes C=None and
-    forward() ignores it.
+    A covariance is never estimated for this family; build_operator returns
+    C=None and forward() ignores it.
     """
 
     def __init__(
